@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Atlas Goods is a responsive ecommerce storefront built with HTML, CSS, and JavaScript for Netlify."
+    />
+    <title>Atlas Goods | Ecommerce Store</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Atlas Goods home">
+        <span class="brand-mark">A</span>
+        <span>Atlas Goods</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#shop">Shop</a>
+        <a href="#featured">Featured</a>
+        <a href="#journal">Journal</a>
+      </nav>
+
+      <button class="cart-button" id="open-cart" type="button" aria-label="Open cart">
+        <span class="cart-icon" aria-hidden="true">Bag</span>
+        <span id="cart-count">0</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Spring essentials</p>
+          <h1>Everyday products with lasting utility.</h1>
+          <p>
+            Browse durable bags, desk gear, travel pieces, and home staples curated for clean routines.
+          </p>
+          <a class="primary-link" href="#shop">Shop collection</a>
+        </div>
+      </section>
+
+      <section class="stats-strip" aria-label="Store promises">
+        <div>
+          <strong>Free shipping</strong>
+          <span>Orders over $75</span>
+        </div>
+        <div>
+          <strong>30-day returns</strong>
+          <span>No-hassle exchanges</span>
+        </div>
+        <div>
+          <strong>Secure checkout</strong>
+          <span>Mock flow for demo</span>
+        </div>
+      </section>
+
+      <section class="shop-section" id="shop">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Catalog</p>
+            <h2>Shop products</h2>
+          </div>
+          <p id="result-count">Showing all products</p>
+        </div>
+
+        <div class="toolbar" aria-label="Product filters">
+          <label class="search-field">
+            <span>Search products</span>
+            <input id="search-input" type="search" placeholder="Search bags, lamps, bottles..." />
+          </label>
+
+          <label>
+            <span>Category</span>
+            <select id="category-filter">
+              <option value="all">All categories</option>
+              <option value="Bags">Bags</option>
+              <option value="Desk">Desk</option>
+              <option value="Travel">Travel</option>
+              <option value="Home">Home</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Sort</span>
+            <select id="sort-filter">
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+              <option value="rating">Top rated</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="feature-band" id="featured">
+        <div>
+          <p class="eyebrow">Featured set</p>
+          <h2>Desk setup bundle</h2>
+          <p>
+            Pair focused lighting with compact storage and a matte bottle for cleaner workdays.
+          </p>
+        </div>
+        <button class="secondary-button" type="button" data-bundle>Add bundle to cart</button>
+      </section>
+
+      <section class="journal" id="journal">
+        <article>
+          <img
+            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80"
+            alt="Open laptop and workspace accessories on a desk"
+          />
+          <div>
+            <p class="eyebrow">Journal</p>
+            <h2>Build a lighter everyday carry.</h2>
+            <p>
+              Choose pieces that solve daily friction first: protection, access, comfort, and repairability.
+            </p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <aside class="cart-drawer" id="cart-drawer" aria-hidden="true" aria-label="Shopping cart">
+      <div class="cart-panel">
+        <div class="cart-header">
+          <h2>Your cart</h2>
+          <button class="icon-button" id="close-cart" type="button" aria-label="Close cart">x</button>
+        </div>
+
+        <div class="cart-items" id="cart-items"></div>
+
+        <div class="cart-footer">
+          <div class="total-row">
+            <span>Subtotal</span>
+            <strong id="cart-subtotal">$0.00</strong>
+          </div>
+          <button class="checkout-button" id="checkout-button" type="button">Checkout</button>
+          <p>Taxes and shipping are calculated in the demo checkout.</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="modal" id="checkout-modal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <button class="icon-button modal-close" id="close-modal" type="button" aria-label="Close checkout">
+          x
+        </button>
+        <p class="eyebrow">Checkout</p>
+        <h2>Order received</h2>
+        <p>
+          This is a static Netlify-compatible demo. Connect a payment provider or serverless function to process real orders.
+        </p>
+        <button class="checkout-button" id="finish-order" type="button">Finish demo order</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
